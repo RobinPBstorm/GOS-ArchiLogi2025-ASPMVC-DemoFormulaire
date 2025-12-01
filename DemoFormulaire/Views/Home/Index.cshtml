@@ -4,5 +4,24 @@
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
+    <ul class="home-link">
+        @* En Html Brute*@
+        <li><a href="/Auth/Login#Email">Vers notre Login</a></li>
+        <li><a href="/Auth/RegisterHtmlHelper">Enregistrement avec les Html Helpers</a></li>
+        <li><a href="/Auth/RegisterTagHelper">Enregistrement avec les Tag Helpers</a></li>
+
+        @* Avec l'Html Helper*@
+        @* Spécifiquement avec une ancre *@
+        @* <li><@Html.ActionLink("Vers notre Login", "Login", "Auth", null, null, "Email", null, null)</li> *@
+        @* Sinon *@
+        @* <li><@Html.ActionLink("Vers notre Login", "Login", "Auth")</li> *@
+    
+    
+        @* Avec les tags Helpers*@
+        @* <li><a asp-action="Login" asp-controller="Auth" asp-fragment="Email">Vers notre Login</a></li> *@
+        @* <li><a asp-action="Login" asp-controller="Auth">Vers notre Login</a></li> *@
+    </ul>
+
+
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>

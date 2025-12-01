@@ -20,3 +20,8 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.home-link li {
+    /* retire les puces sur les listes items */
+    list-style: none;
+}

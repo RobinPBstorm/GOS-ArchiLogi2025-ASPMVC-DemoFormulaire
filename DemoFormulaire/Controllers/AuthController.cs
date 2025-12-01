@@ -49,5 +49,34 @@ namespace DemoFormulaire.Controllers
         //        modelState.AddModelError(nameof(form.PassWord), "Le mot de passe doit contenir a moins une minuscule, au moins une majuscule, au moins un chiffre et au moins un caractère spécial");
         //    }
         //}
+
+        public IActionResult RegisterHtmlHelper()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult RegisterHtmlHelper(RegisterForm register)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View();
+            }
+            return RedirectToAction("Index", "Home");
+        }
+        public IActionResult RegisterTagHelper()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult RegisterTagHelper(RegisterForm register)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View();
+            }
+            return RedirectToAction("Index", "Home");
+        }
     }
 }

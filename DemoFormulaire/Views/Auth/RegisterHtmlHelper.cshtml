@@ -1,0 +1,51 @@
+﻿@using Microsoft.AspNetCore.Mvc.ModelBinding
+@model RegisterForm
+
+@if (!ViewContext.ModelState.IsValid)
+{
+	@* true => équivalent à "Model-only" *@
+	@Html.ValidationSummary(true,null, new { @class = "text-danger" });
+}
+
+@using (Html.BeginForm())
+{
+	<div>
+		@Html.LabelFor(model => model.Username)
+		@Html.EditorFor(model => model.Username)
+		@Html.ValidationMessageFor(model => model.Username,
+			message: null,
+			new { @class = "text-danger" })
+	</div>
+	<div>
+		@Html.LabelFor(model => model.Email)
+		@Html.EditorFor(model => model.Email)
+		@Html.ValidationMessageFor(model => model.Email,
+			message: null,
+			new { @class = "text-danger" })
+	</div>
+	<div>
+		@Html.LabelFor(model => model.BirthDate)
+		@Html.EditorFor(model => model.BirthDate, new { @class = "form-control" })
+		@Html.ValidationMessageFor(model => model.BirthDate,
+			message: null,
+			new { @class = "text-danger" })
+	</div>
+	<div>
+		@Html.LabelFor(model => model.Password)
+		@Html.EditorFor(model => model.Password, new { @class = "form-control" })
+		@Html.ValidationMessageFor(model => model.Password,
+			message: null,
+			new { @class = "text-danger" })
+	</div>
+	<div>
+		@Html.LabelFor(model => model.ConfirmPassword)
+		@Html.EditorFor(model => model.ConfirmPassword, new { @class = "form-control" })
+		@Html.ValidationMessageFor(model => model.ConfirmPassword,
+			message: null,
+			new { @class = "text-danger" })
+	</div>
+	<div>
+		<input type="submit" value="Enregistrer" />
+		<input type="reset" value="Reset" />
+	</div>
+}
