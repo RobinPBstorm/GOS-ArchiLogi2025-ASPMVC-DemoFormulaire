@@ -6,11 +6,13 @@ namespace DemoFormulaire.Models
     public class RegisterForm
     {
         [DataType(DataType.Text)]
+		[DisplayName("Username : ")]
 		[Required(ErrorMessage = "Le username est obligatoire")]
 		[MinLength(6, ErrorMessage = "Le username doit faire minimum {1} caracères")]
 		public string Username { get; set; }
 
         [DataType(DataType.EmailAddress)]
+		[DisplayName("Email : ")]
 		[Required(ErrorMessage = "L'email est obligatoire!")]
 		[EmailAddress(ErrorMessage = "L'email fournit n'est pas valide")]
 		public string Email { get; set; }
@@ -31,6 +33,7 @@ namespace DemoFormulaire.Models
 		public string ConfirmPassword { get; set; }
 
         [DataType(DataType.Date)]
+		[DisplayName("Date de naissance : ")]
 		[Required(ErrorMessage = "La date de naissance est obligatoire")]
 		public DateTime BirthDate { get; set; }
     }
