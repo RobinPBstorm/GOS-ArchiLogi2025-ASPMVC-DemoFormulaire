@@ -1,0 +1,94 @@
+﻿@using Microsoft.AspNetCore.Mvc.ModelBinding
+@model LoginForm
+
+@* En HTML Brute *@
+@*
+@if (!ViewContext.ModelState.IsValid)
+{
+	<div>
+		<span class="text-danger">
+			Le formulaire contient @ViewContext.ModelState.ErrorCount erreurs.
+		</span><br />
+	</div>
+	@foreach (KeyValuePair<string, ModelStateEntry> kvp in ViewContext.ModelState)
+	{
+		@if (kvp.Value.Errors.Count() > 0)
+		{
+			@foreach (ModelError error in kvp.Value.Errors)
+			{
+				<span class="text-danger">
+					@kvp.Key : @error.ErrorMessage
+				</span><br />
+			}
+		}
+	}
+}
+<form method="post"> 
+	<div>
+		<label for="Email">Email : </label>
+		<input id="Email" type="email" name="Email" />
+	</div>
+	<div>
+		<label for="PassWord">Mot de passe : </label>
+		<input id="PassWord" type="password" name="PassWord" /> 
+	</div>
+	<div>
+		<input type="submit" value="Login" />
+		<input type="reset" value="reset" />
+	</div>
+</form> *@
+
+
+@* HTML Helpers *@
+@*
+@if (!ViewContext.ModelState.IsValid)
+{
+ @Html.ValidationSummary(false,
+		$"Le formulaire contient {ViewContext.ModelState.ErrorCount} erreurs.",
+		new { @class = "text-danger"})
+}
+@using (Html.BeginForm(FormMethod.Post)) {
+	<div>
+		@Html.LabelFor(model => model.Email)
+		@Html.EditorFor(model => model.Email, 
+			new { @class = "form-control" })
+		@Html.ValidationMessageFor(model => model.Email,
+			message: null,
+			new { @class = "text-danger"})
+	</div>
+	<div>
+		@Html.LabelFor(model => model.PassWord)
+		@Html.EditorFor(model => model.PassWord, 
+			new { @class = "form-control"})
+		@Html.ValidationMessageFor(model => model.PassWord,
+			message: null,
+			new { @class = "text-danger" })
+	</div>
+	<div>
+		<input type="submit" value="Login" />
+		<input type="reset" value="reset" />
+	</div>
+} *@
+
+
+
+@* Tag Helpers *@
+<div asp-validation-summary="ModelOnly" class="text-danger">
+	Le formulaire contient @ViewContext.ModelState.ErrorCount erreurs.
+</div>
+<form asp-action="Login" asp-controller="Auth" method="post"> 
+	<div>
+		<label asp-for="Email"></label>
+		<input asp-for="Email" class="form-control" />
+		<span asp-validation-for="Email" class="text-danger"></span>
+	</div>
+	<div>
+		<label asp-for="PassWord"></label>
+		<input asp-for="PassWord" class="form-control" />
+		<span asp-validation-for="PassWord" class="text-danger"></span>
+	</div>
+	<div>
+		<input type="submit" value="Login" />
+		<input type="reset" value="reset" />
+	</div>
+</form> 
